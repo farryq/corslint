@@ -41,7 +41,7 @@ export function renderSarif(report: HeaderReport): string {
           tool: {
             driver: {
               name: "corslint",
-              version: "0.3.0",
+              version: "0.4.0",
               informationUri: "https://github.com/farryq/corslint",
             },
           },
