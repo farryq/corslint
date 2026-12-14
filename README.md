@@ -33,3 +33,20 @@ npx @farryq/corslint . --baseline .corslint-baseline.json --fail-on high --markd
 ```
 
 Supports optional `.corslintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
+
+## Inline Suppression & GitHub Action (v0.3.0)
+
+Silence vetted exceptions right at the line of code:
+```text
+// corslint-disable-next-line RULE_ID
+# corslint-disable-line
+```
+
+Write reports cleanly to disk with `--output report.sarif`, or use directly in GitHub Actions:
+```yaml
+- uses: farryq/corslint@v0.3.0
+  with:
+    path: .
+    fail-on: high
+    sarif-file: corslint.sarif
+```
