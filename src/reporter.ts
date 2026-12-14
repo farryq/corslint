@@ -41,7 +41,7 @@ export function renderSarif(report: HeaderReport): string {
           tool: {
             driver: {
               name: "corslint",
-              version: "0.1.0",
+              version: "0.2.0",
               informationUri: "https://github.com/farryq/corslint",
             },
           },
@@ -64,4 +64,23 @@ export function renderSarif(report: HeaderReport): string {
     null,
     2
   );
+}
+
+export function renderMarkdown(report: HeaderReport): string {
+  const header = [
+    `### corslint Audit Summary`,
+    `- **Files scanned**: ${report.scannedFiles}`,
+    `- **Findings**: ${report.totalFindings} (critical: ${report.bySeverity.critical}, high: ${report.bySeverity.high}, medium: ${report.bySeverity.medium}, low: ${report.bySeverity.low})`,
+    "",
+  ];
+  if (report.findings.length === 0) {
+    header.push("✅ No issues found.");
+    return header.join("\n");
+  }
+  header.push("| Severity | Rule | Location | Message |");
+  header.push("| :--- | :--- | :--- | :--- |");
+  for (const f of report.findings) {
+    header.push(`| **${f.severity.toUpperCase()}** | \`${f.rule}\` | \`${f.file}:${f.line}\` | ${f.message.replace(/\|/g, "\\|")} |`);
+  }
+  return header.join("\n");
 }

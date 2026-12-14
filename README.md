@@ -21,3 +21,15 @@ npx @farryq/corslint . --sarif > corslint.sarif
 
 ## License
 MIT
+
+## CI Baseline Diffing & PR Markdown (v0.2.0)
+
+```bash
+# Snapshot existing findings once
+npx @farryq/corslint . --save-baseline .corslint-baseline.json
+
+# Fail PRs only on newly introduced issues + emit Markdown summary
+npx @farryq/corslint . --baseline .corslint-baseline.json --fail-on high --markdown
+```
+
+Supports optional `.corslintrc.json` config (`ignoreRules`, `failOn`, `baseline`).
