@@ -1,0 +1,23 @@
+# corslint
+
+Zero-dependency local **CORS, CSP & HTTP Security Headers** static auditor for Express, Fastify, Next.js, Vercel, Netlify, Nginx, and FastAPI — catches wildcard+credentials, Origin reflection, `unsafe-inline`/`unsafe-eval` CSP, short HSTS `max-age`, missing cookie flags, and `"null"` origins in CI.
+
+## Quick Start
+
+```bash
+npx @farryq/corslint --demo
+npx @farryq/corslint . --sarif > corslint.sarif
+```
+
+## Rules (8)
+- `HDR001-CORS-WILDCARD-CREDENTIALS` (Critical) — wildcard/permissive origin + `credentials: true`
+- `HDR002-CORS-REFLECT-ORIGIN` (Critical) — echoing `req.headers.origin` without allowlist
+- `HDR003-CSP-UNSAFE-INLINE` (High) — `'unsafe-inline'` in Content-Security-Policy
+- `HDR004-CSP-UNSAFE-EVAL` (High) — `'unsafe-eval'` in Content-Security-Policy
+- `HDR005-HSTS-SHORT-MAX-AGE` (Medium) — HSTS `max-age` < 6 months (15552000s)
+- `HDR006-X-POWERED-BY-EXPOSED` (Low) — exposed `X-Powered-By` fingerprint
+- `HDR007-COOKIE-MISSING-FLAGS` (High) — `Set-Cookie` missing `HttpOnly` or `Secure`
+- `HDR008-CORS-NULL-ORIGIN` (High) — allowing `"null"` CORS origin
+
+## License
+MIT
