@@ -1,6 +1,6 @@
 {
   "name": "@farryq/corslint",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Zero-dependency local CORS, CSP & HTTP Security Headers static auditor for Express, Fastify, Next.js, Vercel, Netlify, Nginx & FastAPI — catches wildcard+credentials, origin reflection, unsafe-eval & weak cookies in CI.",
   "type": "module",
   "license": "MIT",

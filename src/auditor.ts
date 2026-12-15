@@ -130,6 +130,28 @@ export function lintHeadersContent(content: string, fileLabel = "server.ts"): He
         fix: 'Remove "null" from allowed CORS origins.',
       });
     }
+
+    if (/frame-ancestors[^;\n]*\*/i.test(raw) || /X-Frame-Options['":,\s=]+['"]?ALLOWALL/i.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "HDR009-CLICKJACKING-FRAME-WILDCARD",
+        severity: "high",
+        message: "Permissive frame-ancestors * or X-Frame-Options ALLOWALL exposes the app to clickjacking.",
+        fix: "Set frame-ancestors 'self' (or 'none') and X-Frame-Options: DENY.",
+      });
+    }
+
+    if (/Referrer-Policy['":,\s=]+['"]?unsafe-url/i.test(raw)) {
+      findings.push({
+        file: fileLabel,
+        line: lineNo,
+        rule: "HDR010-REFERRER-UNSAFE-URL",
+        severity: "medium",
+        message: "Referrer-Policy: unsafe-url leaks full URL paths and query tokens to third-party origins.",
+        fix: "Use Referrer-Policy: strict-origin-when-cross-origin or no-referrer.",
+      });
+    }
   });
 
   return findings;
